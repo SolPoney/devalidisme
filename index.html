@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Déconstruction Dévalidiste</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts - Typographie raffinée -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Configuration Tailwind personnalisée */
+      @layer base {
+        body {
+          font-family: "Inter", sans-serif;
+          background: #0a0a0a;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+          font-family: "Cormorant Garamond", serif;
+        }
+      }
+
+      /* Palette de couleurs sobre et élégante - Haute accessibilité */
+      :root {
+        --color-primary: #d4af37;
+        --color-secondary: #c9a961;
+        --color-accent: #f5f5f5;
+        --color-dark: #0a0a0a;
+        --color-darker: #050505;
+        --color-light: #ffffff;
+        --color-gray: #1a1a1a;
+        --color-gray-light: #2a2a2a;
+        --color-gold: #d4af37;
+        --color-gold-light: #e5c158;
+      }
+
+      /* Animations subtiles */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .animate-fadeInUp {
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+
+      .animate-fadeIn {
+        animation: fadeIn 0.6s ease-out forwards;
+      }
+
+      .gradient-animated {
+        background-size: 200% 200%;
+        animation: gradientShift 15s ease infinite;
+      }
+
+      /* Transition douce pour les sections */
+      .section-transition {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+
+      .section-transition.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Style pour navigation active */
+      .nav-link {
+        position: relative;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--color-primary);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      /* Sections collapsibles */
+      .collapsible-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-out;
+      }
+
+      .collapsible-content.open {
+        max-height: 2000px;
+      }
+
+      /* Badge de statut personnalisé */
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      /* Glassmorphism effect - sobre et élégant */
+      .glass {
+        background: rgba(26, 26, 26, 0.8);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+      }
+
+      .glass-dark {
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.9);
+      }
+    </style>
+  </head>
+  <body class="bg-slate-900 text-gray-100 antialiased">
+    <!-- Navigation Sticky -->
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 right-0 glass z-50 transition-all duration-300"
+    >
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <!-- Logo / Titre -->
+          <a
+            href="#accueil"
+            class="text-2xl font-bold tracking-tight text-white hover:text-rose-400 transition-colors"
+          >
+            Déconstruction dévalidiste
+          </a>
+
+          <!-- Menu Desktop -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="#accueil"
+              class="nav-link text-sm uppercase tracking-wider text-gray-100 hover:text-yellow-500"
+              >Accueil</a
+            >
+            <a
+              href="#projet"
+              class="nav-link text-sm uppercase tracking-wider text-gray-100 hover:text-yellow-500"
+              >Le projet</a
+            >
+            <a
+              href="#rejoindre"
+              class="nav-link text-sm uppercase tracking-wider text-gray-100 hover:text-yellow-500"
+              >Rejoindre</a
+            >
+            <a
+              href="#partenaires"
+              class="nav-link text-sm uppercase tracking-wider text-gray-100 hover:text-yellow-500"
+              >Partenaires</a
+            >
+            <a
+              href="#wip"
+              class="nav-link text-sm uppercase tracking-wider text-gray-100 hover:text-yellow-500"
+              >Avancement du projet</a
+            >
+          </div>
+
+          <!-- Menu Mobile Button -->
+          <button id="mobile-menu-btn" class="md:hidden text-white">
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 space-y-3">
+          <a
+            href="#accueil"
+            class="block text-sm uppercase tracking-wider text-gray-100 hover:text-yellow-500"
+            >Accueil</a
+          >
+          <a
+            href="#projet"
+            class="block text-sm uppercase tracking-wider text-gray-100 hover:text-yellow-500"
+            >Le Projet</a
+          >
+          <a
+            href="#rejoindre"
+            class="block text-sm uppercase tracking-wider text-gray-100 hover:text-yellow-500"
+            >Rejoindre</a
+          >
+          <a
+            href="#partenaires"
+            class="block text-sm uppercase tracking-wider text-gray-100 hover:text-yellow-500"
+            >Partenaires</a
+          >
+          <a
+            href="#wip"
+            class="block text-sm uppercase tracking-wider text-gray-100 hover:text-yellow-500"
+            >Avancement du projet</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Section Accueil -->
+    <section
+      id="accueil"
+      class="min-h-screen flex items-center justify-center pt-20 px-6 bg-black"
+    >
+      <div class="container mx-auto max-w-6xl text-center">
+        <!-- Hero -->
+        <div class="animate-fadeInUp">
+          <h1
+            class="text-6xl md:text-8xl font-light mb-6 text-white leading-tight"
+          >
+            Déconstruction<br /><span class="font-semibold text-yellow-500"
+              >Dévalidiste</span
+            >
+          </h1>
+          <p
+            class="text-xl md:text-2xl font-light text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed"
+          >
+            Une révolution intellectuelle majeure. Un tournant historique dans
+            la pensée critique contemporaine. La première exposition
+            institutionnelle consacrée au démantèlement systématique du
+            validisme.
+          </p>
+        </div>
+
+        <!-- Manifeste -->
+        <div
+          class="animate-fadeIn max-w-4xl mx-auto mb-16 p-8 md:p-12 glass-dark rounded-none shadow-2xl border-l-4 border-yellow-500"
+        >
+          <h2 class="text-3xl md:text-4xl font-light mb-6 text-yellow-500">
+            Manifeste
+          </h2>
+          <div class="prose prose-lg max-w-none text-white space-y-5 text-left">
+            <p class="leading-relaxed font-medium">
+              Nous assistons à un tournant épistémologique majeur. La
+              déconstruction dévalidiste représente
+              <strong class="text-yellow-400"
+                >une révolution intellectuelle au sein de la pensée critique
+                contemporaine</strong
+              >, au même titre que les études postcoloniales, féministes ou
+              queer qui l'ont précédée.
+            </p>
+            <p class="leading-relaxed">
+              Cette exposition institutionnelle marque un moment historique : la
+              reconnaissance académique et culturelle d'un corpus théorique,
+              artistique et militant qui transforme radicalement notre
+              compréhension du corps, de la norme et du pouvoir.
+            </p>
+            <p class="leading-relaxed">
+              Le validisme n'est pas une discrimination parmi d'autres. C'est un
+              <strong class="text-yellow-400"
+                >système structurel d'oppression</strong
+              >
+              qui traverse toutes les institutions : médicales, éducatives,
+              économiques, culturelles. Sa déconstruction exige une refonte
+              complète de nos cadres de pensée.
+            </p>
+            <p class="leading-relaxed">
+              Les artistes et penseur·euse·s réuni·e·s ici ne demandent pas
+              l'inclusion dans l'ordre existant. Iels théorisent et incarnent
+              <strong class="text-yellow-400"
+                >une rupture paradigmatique</strong
+              >
+              : la fin du modèle médical du handicap, le refus du modèle
+              caritatif, l'affirmation d'une autonomie politique totale.
+            </p>
+            <p
+              class="leading-relaxed italic text-yellow-400 font-bold text-lg border-l-4 border-yellow-500 pl-4"
+            >
+              « Rien pour nous sans nous. Notre libération sera collective ou ne
+              sera pas. »
+            </p>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div
+          class="animate-fadeIn flex flex-col sm:flex-row gap-4 justify-center mb-12"
+        >
+          <a
+            href="#projet"
+            class="px-8 py-4 bg-yellow-500 text-black text-sm font-semibold uppercase tracking-wider hover:bg-yellow-400 transition-all duration-300 shadow-lg hover:shadow-2xl"
+          >
+            Découvrir le projet
+          </a>
+          <a
+            href="#rejoindre"
+            class="px-8 py-4 border-2 border-yellow-500 text-yellow-500 text-sm font-semibold uppercase tracking-wider hover:bg-yellow-500 hover:text-black transition-all duration-300"
+          >
+            Rejoindre la lutte
+          </a>
+        </div>
+
+        <!-- Valeurs militantes -->
+        <div
+          class="animate-fadeIn max-w-5xl mx-auto grid md:grid-cols-3 gap-4 text-sm"
+        >
+          <div class="glass-dark p-4 border-l-2 border-red-500">
+            <p class="text-red-400 font-semibold mb-1">Intersectionnalité</p>
+            <p class="text-gray-400">Toutes les luttes sont liées</p>
+          </div>
+          <div class="glass-dark p-4 border-l-2 border-yellow-500">
+            <p class="text-yellow-400 font-semibold mb-1">Anticapitalisme</p>
+            <p class="text-gray-400">Contre l'exploitation systémique</p>
+          </div>
+          <div class="glass-dark p-4 border-l-2 border-purple-500">
+            <p class="text-purple-400 font-semibold mb-1">Décolonial</p>
+            <p class="text-gray-400">Déconstruire les héritages coloniaux</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Qu'est-ce que la déconstruction dévalidiste ? -->
+    <section
+      class="py-24 px-6 bg-gradient-to-br from-zinc-950 via-zinc-900 to-black"
+    >
+      <div class="container mx-auto max-w-6xl">
+        <div class="text-center mb-12 section-transition">
+          <h2
+            class="text-4xl md:text-5xl font-light mb-4 text-transparent bg-gradient-to-r from-yellow-400 to-cyan-400 bg-clip-text"
+          >
+            Qu'est-ce que la déconstruction dévalidiste ?
+          </h2>
+          <div
+            class="w-24 h-1 bg-gradient-to-r from-yellow-500 to-cyan-500 mx-auto"
+          ></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto space-y-10">
+          <!-- Définition -->
+          <div
+            class="section-transition glass-dark p-8 border-l-4 border-yellow-500"
+          >
+            <p class="text-lg text-gray-100 leading-relaxed">
+              La déconstruction dévalidiste consiste à
+              <strong class="text-yellow-400"
+                >remettre en question le validisme</strong
+              >
+              : ce système d'oppression qui marginalise, discrimine et
+              déshumanise les personnes handicapées. C'est un travail politique
+              de
+              <strong class="text-cyan-400"
+                >démantèlement des normes capacitistes</strong
+              >
+              qui définissent ce qu'est un corps ou un esprit "normal".
+            </p>
+          </div>
+
+          <!-- Pour les personnes handicapées -->
+          <div
+            class="section-transition glass-dark p-8 border-l-4 border-cyan-500"
+          >
+            <h3 class="text-2xl font-semibold mb-4 text-cyan-400">
+              Pour les personnes handicapées
+            </h3>
+            <ul class="space-y-3 text-gray-100">
+              <li class="flex items-start">
+                <span class="text-cyan-400 mr-3 font-bold">·</span>
+                <span
+                  ><strong>Déconstruire le validisme intériorisé</strong> :
+                  refuser la honte, la culpabilité et l'invalidation de nos
+                  expériences</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span class="text-cyan-400 mr-3 font-bold">·</span>
+                <span
+                  ><strong>Affirmer notre autonomie politique</strong> : nous
+                  sommes des sujets politiques, pas des objets de pitié</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span class="text-cyan-400 mr-3 font-bold">·</span>
+                <span
+                  ><strong>Refuser l'infantilisation</strong> : nos paroles, nos
+                  décisions, notre expertise comptent</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pour les personnes valides -->
+          <div
+            class="section-transition glass-dark p-8 border-l-4 border-yellow-500"
+          >
+            <h3 class="text-2xl font-semibold mb-4 text-yellow-400">
+              Pour les personnes valides
+            </h3>
+            <ul class="space-y-3 text-gray-100">
+              <li class="flex items-start">
+                <span class="text-yellow-400 mr-3 font-bold">·</span>
+                <span
+                  ><strong>Reconnaître vos privilèges</strong> :
+                  l'accessibilité, la mobilité et la légitimité ne sont pas
+                  universelles</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span class="text-yellow-400 mr-3 font-bold">·</span>
+                <span
+                  ><strong>Remettre en question les normes</strong> : le
+                  capacitisme est partout, dans le langage, les espaces, les
+                  institutions</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span class="text-yellow-400 mr-3 font-bold">·</span>
+                <span
+                  ><strong>Soutenir sans prendre la place</strong> : «
+                  <em class="text-yellow-300">Rien pour nous sans nous</em> »
+                  n'est pas une métaphore</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Exemples concrets -->
+          <div
+            class="section-transition glass-dark p-8 border-l-4 border-red-500"
+          >
+            <h3 class="text-2xl font-semibold mb-4 text-red-400">
+              Exemples de validisme à déconstruire
+            </h3>
+            <div class="grid md:grid-cols-3 gap-6 text-gray-100">
+              <div>
+                <p class="font-semibold text-red-300 mb-2">Inspiration porn</p>
+                <p class="text-sm">
+                  Utiliser les personnes handicapées comme "motivation" pour les
+                  valides
+                </p>
+              </div>
+              <div>
+                <p class="font-semibold text-red-300 mb-2">Inaccessibilité</p>
+                <p class="text-sm">
+                  Espaces publics, transports, sites web pensés uniquement pour
+                  les valides
+                </p>
+              </div>
+              <div>
+                <p class="font-semibold text-red-300 mb-2">Langage validiste</p>
+                <p class="text-sm">
+                  Utiliser "handicapé·e" comme insulte ou synonyme d'incapacité
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Le Projet -->
+    <section id="projet" class="py-24 px-6 bg-zinc-950">
+      <div class="container mx-auto max-w-6xl">
+        <div class="text-center mb-16 section-transition">
+          <h2 class="text-5xl md:text-6xl font-light mb-4 text-white">
+            Le projet
+          </h2>
+          <div class="w-24 h-1 bg-yellow-500 mx-auto"></div>
+        </div>
+
+        <!-- Concept -->
+        <div class="mb-16 section-transition">
+          <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h3 class="text-3xl md:text-4xl font-light mb-6 text-yellow-500">
+                Concept
+              </h3>
+              <p class="text-lg text-gray-100 leading-relaxed mb-4">
+                La déconstruction dévalidiste est une
+                <strong class="text-yellow-400">praxis révolutionnaire</strong>
+                qui vise à identifier, analyser et <strong>abolir</strong> les
+                structures capacitistes. Le validisme n'est pas un "problème
+                d'attitude" mais un
+                <strong class="text-yellow-400">système d'oppression</strong>
+                intrinsèquement lié au capitalisme, au colonialisme et au
+                patriarcat.
+              </p>
+              <p class="text-lg text-gray-100 leading-relaxed">
+                À travers des œuvres militantes et politiques, nous exposons les
+                mécanismes de pouvoir, affirmons notre
+                <strong class="text-yellow-400">autonomie collective</strong> et
+                construisons des alternatives radicales à l'ordre établi.
+              </p>
+            </div>
+            <div
+              class="glass h-80 flex items-center justify-center text-yellow-500 italic border border-yellow-500/30"
+            >
+              [Espace pour image conceptuelle]
+            </div>
+          </div>
+        </div>
+
+        <!-- Objectifs -->
+        <div class="mb-16 section-transition">
+          <h3
+            class="text-3xl md:text-4xl font-light mb-8 text-white text-center"
+          >
+            Nos luttes
+          </h3>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div
+              class="p-8 glass-dark hover:border-yellow-500 transition-all duration-300 border-l-4 border-yellow-600 shadow-xl"
+            >
+              <div class="text-4xl font-light text-yellow-500 mb-4">I</div>
+              <h4 class="text-xl font-semibold mb-3 text-white">Dénoncer</h4>
+              <p class="text-gray-300 leading-relaxed">
+                Exposer le validisme systémique, ses violences institutionnelles
+                et sa complicité avec les autres systèmes d'oppression.
+              </p>
+            </div>
+            <div
+              class="p-8 glass-dark hover:border-yellow-500 transition-all duration-300 border-l-4 border-red-600 shadow-xl"
+            >
+              <div class="text-4xl font-light text-red-500 mb-4">II</div>
+              <h4 class="text-xl font-semibold mb-3 text-white">Résister</h4>
+              <p class="text-gray-300 leading-relaxed">
+                Construire des espaces autonomes de lutte, amplifier les voix
+                marginisées et refuser toute forme de tokenisation.
+              </p>
+            </div>
+            <div
+              class="p-8 glass-dark hover:border-yellow-500 transition-all duration-300 border-l-4 border-purple-600 shadow-xl"
+            >
+              <div class="text-4xl font-light text-purple-500 mb-4">III</div>
+              <h4 class="text-xl font-semibold mb-3 text-white">Abolir</h4>
+              <p class="text-gray-300 leading-relaxed">
+                Imaginer et bâtir un monde débarrassé du capacitisme, fondé sur
+                la justice sociale, l'égalité réelle et la solidarité radicale.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vision -->
+        <div class="section-transition">
+          <div
+            class="glass-dark p-12 md:p-16 border-l-4 border-yellow-500 shadow-2xl"
+          >
+            <h3
+              class="text-3xl md:text-4xl font-light mb-6 text-center text-yellow-500"
+            >
+              Notre vision artistique et politique
+            </h3>
+            <p
+              class="text-lg md:text-xl font-light text-center max-w-4xl mx-auto leading-relaxed text-white mb-6"
+            >
+              Nous refusons le modèle médical du handicap qui nous pathologise.
+              Nous rejetons le modèle caritatif qui nous infantilise. Nous
+              combattons le capacitisme qui nous déshumanise.
+            </p>
+            <p
+              class="text-lg font-medium text-center max-w-4xl mx-auto leading-relaxed text-yellow-400"
+            >
+              Nous exigeons <strong>la justice, pas la pitié</strong>.
+              L'accessibilité universelle n'est pas une faveur mais un
+              <strong>droit fondamental</strong>. Notre libération passera par
+              la destruction des systèmes qui nous oppriment et la construction
+              d'un monde réellement égalitaire, antiraciste, féministe et
+              décolonial.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Rejoindre -->
+    <section id="rejoindre" class="py-24 px-6 bg-black">
+      <div class="container mx-auto max-w-6xl">
+        <div class="text-center mb-16 section-transition">
+          <h2 class="text-5xl md:text-6xl font-light mb-4 text-white">
+            Rejoindre le mouvement
+          </h2>
+          <div class="w-24 h-1 bg-yellow-500 mx-auto"></div>
+        </div>
+
+        <!-- Appel aux artistes -->
+        <div class="grid md:grid-cols-2 gap-12 mb-16">
+          <div class="section-transition">
+            <div
+              class="glass-dark p-10 shadow-2xl h-full rounded-2xl border border-pink-400/30"
+            >
+              <h3
+                class="text-3xl font-light mb-6 text-transparent bg-gradient-to-r from-yellow-300 to-pink-300 bg-clip-text"
+              >
+                Appel aux artistes
+              </h3>
+              <p class="text-gray-100 leading-relaxed mb-6">
+                Nous appelons les artistes, militant·es et créateur·ices
+                <strong class="text-yellow-400"> engagé·es</strong> dans les
+                luttes intersectionnelles à rejoindre ce projet collectif de
+                résistance. Si votre travail interroge, dénonce ou démantèle le
+                validisme,
+                <strong class="text-yellow-400"
+                  >nous voulons amplifier votre voix</strong
+                >.
+              </p>
+              <ul class="space-y-3 mb-8 text-white">
+                <li class="flex items-start">
+                  <span
+                    >• Arts visuels et interventions (peinture, sculpture,
+                    installation, street art)</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span
+                    >• Performance et corps (danse, théâtre, opéra, happening,
+                    actions directes)</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span
+                    >• Image et narration (photographie, cinéma, vidéo,
+                    documentaire)</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span
+                    >• Numérique et code (création digitale, hacktivisme, arts
+                    génératifs, IA)</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span
+                    >• Son et musique (composition, installation sonore,
+                    expérimentation)</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span
+                    >• Écriture et recherche (littérature, poésie, théorie
+                    critique, essai)</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span
+                    >• Techniques traditionnelles (papier, encre, gravure,
+                    textile)</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span
+                    >• Arts interdisciplinaires (data art, bio-art, art
+                    science)</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span
+                    >• Et toute autre forme d'expression créative ou
+                    militante</span
+                  >
+                </li>
+              </ul>
+              <p class="text-sm text-yellow-400 italic font-medium">
+                Nous priorisons celleux qui s'engagent dans la lutte dévalidiste
+                et anticapacitiste.
+              </p>
+            </div>
+          </div>
+
+          <!-- Formulaire de contact -->
+          <div class="section-transition">
+            <div
+              class="glass-dark p-10 shadow-2xl h-full border-l-4 border-gray-600"
+            >
+              <h3 class="text-3xl font-light mb-6 text-white">Contact</h3>
+              <form class="space-y-6">
+                <div>
+                  <label
+                    class="block text-sm uppercase tracking-wider text-gray-100 mb-2 font-semibold"
+                    >Nom complet</label
+                  >
+                  <input
+                    type="text"
+                    class="w-full px-4 py-3 border-2 border-gray-600 bg-zinc-900 text-white placeholder-gray-500 focus:border-yellow-500 focus:outline-none transition-colors"
+                    placeholder="Votre nom"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-sm uppercase tracking-wider text-gray-100 mb-2 font-semibold"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    class="w-full px-4 py-3 border-2 border-gray-600 bg-zinc-900 text-white placeholder-gray-500 focus:border-yellow-500 focus:outline-none transition-colors"
+                    placeholder="votre@email.com"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-sm uppercase tracking-wider text-gray-100 mb-2 font-semibold"
+                    >Discipline artistique</label
+                  >
+                  <input
+                    type="text"
+                    class="w-full px-4 py-3 border-2 border-gray-600 bg-zinc-900 text-white placeholder-gray-500 focus:border-yellow-500 focus:outline-none transition-colors"
+                    placeholder="Ex: Arts visuels, Performance..."
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-sm uppercase tracking-wider text-gray-100 mb-2 font-semibold"
+                    >Message</label
+                  >
+                  <textarea
+                    rows="4"
+                    class="w-full px-4 py-3 border-2 border-gray-600 bg-zinc-900 text-white placeholder-gray-500 focus:border-yellow-500 focus:outline-none transition-colors resize-none"
+                    placeholder="Parlez-nous de votre démarche..."
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full px-8 py-4 bg-yellow-500 text-black text-sm font-semibold uppercase tracking-wider hover:bg-yellow-400 transition-colors shadow-lg hover:shadow-xl"
+                >
+                  Envoyer votre candidature
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Partenaires -->
+    <section id="partenaires" class="py-24 px-6 bg-zinc-950">
+      <div class="container mx-auto max-w-6xl">
+        <div class="text-center mb-16 section-transition">
+          <h2 class="text-5xl md:text-6xl font-light mb-4 text-white">
+            Partenaires
+          </h2>
+          <div class="w-24 h-1 bg-yellow-500 mx-auto"></div>
+        </div>
+
+        <!-- Logos partenaires -->
+        <div class="section-transition mb-16">
+          <h3 class="text-2xl font-light mb-8 text-gray-100 text-center">
+            Nos allié·es dans la lutte
+          </h3>
+          <p class="text-center text-gray-300 mb-8 max-w-3xl mx-auto">
+            Nous collaborons uniquement avec des structures qui partagent nos
+            valeurs d'égalité, de justice sociale et de solidarité
+            intersectionnelle.
+          </p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <!-- Placeholders pour logos -->
+            <div
+              class="glass h-32 flex items-center justify-center text-gray-400 text-sm text-center p-4 hover:border-yellow-500 transition-colors border border-gray-600"
+            >
+              [Logo Partenaire 1]
+            </div>
+            <div
+              class="glass h-32 flex items-center justify-center text-gray-400 text-sm text-center p-4 hover:border-yellow-500 transition-colors border border-gray-600"
+            >
+              [Logo Partenaire 2]
+            </div>
+            <div
+              class="glass h-32 flex items-center justify-center text-gray-400 text-sm text-center p-4 hover:border-yellow-500 transition-colors border border-gray-600"
+            >
+              [Logo Partenaire 3]
+            </div>
+            <div
+              class="glass h-32 flex items-center justify-center text-gray-400 text-sm text-center p-4 hover:border-yellow-500 transition-colors border border-gray-600"
+            >
+              [Logo Partenaire 4]
+            </div>
+          </div>
+        </div>
+
+        <!-- Dossier de partenariat -->
+        <div class="section-transition">
+          <div
+            class="glass-dark p-10 md:p-12 text-center border-l-4 border-yellow-500"
+          >
+            <h3 class="text-3xl font-light mb-4 text-yellow-500">
+              Devenez partenaire
+            </h3>
+            <p
+              class="text-lg text-white mb-8 max-w-3xl mx-auto leading-relaxed"
+            >
+              Soutenez notre démarche en devenant partenaire de cette exposition
+              unique. Téléchargez notre dossier de partenariat pour découvrir
+              les opportunités de collaboration.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="#"
+                class="inline-block px-8 py-4 bg-yellow-500 text-black text-sm font-semibold uppercase tracking-wider hover:bg-yellow-400 transition-colors shadow-lg"
+              >
+                Télécharger le dossier (PDF)
+              </a>
+              <a
+                href="#rejoindre"
+                class="inline-block px-8 py-4 border-2 border-yellow-500 text-yellow-500 text-sm font-semibold uppercase tracking-wider hover:bg-yellow-500 hover:text-black transition-colors"
+              >
+                Nous contacter
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Work in Progress -->
+    <section id="wip" class="py-24 px-6 bg-black">
+      <div class="container mx-auto max-w-6xl">
+        <div class="text-center mb-16 section-transition">
+          <h2 class="text-5xl md:text-6xl font-light mb-4 text-white">
+            Avancement du projet
+          </h2>
+          <div class="w-24 h-1 bg-yellow-500 mx-auto mb-6"></div>
+          <p class="text-lg text-gray-300 italic">
+            Suivez l'évolution du projet en temps réel
+          </p>
+        </div>
+
+        <!-- Notes importantes -->
+        <div class="section-transition mb-12">
+          <div class="glass-dark border-l-4 border-yellow-500 p-6 mb-8">
+            <h3 class="text-xl font-semibold mb-3 text-yellow-500">
+              Notes importantes
+            </h3>
+            <ul class="space-y-2 text-white">
+              <li>• Appel à candidatures ouvert jusqu'au XX XXXXX XXXX</li>
+              <li>• XXXXXXXXXXXXX</li>
+              <li>• XXXXXXXXXXXXX</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="section-transition mb-12">
+          <button
+            class="collapsible-btn w-full glass-dark p-6 shadow-xl hover:border-yellow-500 transition-all flex items-center justify-between group border-l-4 border-gray-600"
+          >
+            <h3 class="text-2xl font-light text-white">Timeline du projet</h3>
+            <svg
+              class="w-6 h-6 transform transition-transform group-hover:rotate-180 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              ></path>
+            </svg>
+          </button>
+          <div class="collapsible-content glass-dark shadow-xl">
+            <div class="p-6">
+              <div class="space-y-8">
+                <!-- Phase 1 -->
+                <div class="flex gap-6">
+                  <div class="flex flex-col items-center">
+                    <div class="w-4 h-4 rounded-full bg-yellow-500"></div>
+                    <div class="w-0.5 h-full bg-gray-600 mt-2"></div>
+                  </div>
+                  <div class="flex-1 pb-8">
+                    <span
+                      class="text-sm font-semibold text-yellow-500 uppercase tracking-wider"
+                      >Décembre 2025</span
+                    >
+                    <h4 class="text-xl font-semibold text-white mt-1 mb-2">
+                      Lancement du projet
+                    </h4>
+                    <p class="text-gray-300">
+                      Ouverture de l'appel à candidatures et création du site
+                      web
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="flex gap-6">
+                  <div class="flex flex-col items-center">
+                    <div class="w-4 h-4 rounded-full bg-gray-400"></div>
+                    <div class="w-0.5 h-full bg-gray-600 mt-2"></div>
+                  </div>
+                  <div class="flex-1 pb-8">
+                    <span
+                      class="text-sm font-semibold text-gray-400 uppercase tracking-wider"
+                      >XXXX 2026</span
+                    >
+                    <h4 class="text-xl font-semibold text-white mt-1 mb-2">
+                      Sélection des artistes
+                    </h4>
+                    <p class="text-gray-300">
+                      Analyse des candidatures et première rencontre collective
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="flex gap-6">
+                  <div class="flex flex-col items-center">
+                    <div class="w-4 h-4 rounded-full bg-gray-500"></div>
+                    <div class="w-0.5 h-full bg-gray-600 mt-2"></div>
+                  </div>
+                  <div class="flex-1 pb-8">
+                    <span
+                      class="text-sm font-semibold text-gray-500 uppercase tracking-wider"
+                      >XXXX - XXXX 2026</span
+                    >
+                    <h4 class="text-xl font-semibold text-white mt-1 mb-2">
+                      Production des œuvres
+                    </h4>
+                    <p class="text-gray-300">
+                      Accompagnement des artistes et développement des pièces
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="flex gap-6">
+                  <div class="flex flex-col items-center">
+                    <div class="w-4 h-4 rounded-full bg-gray-600"></div>
+                  </div>
+                  <div class="flex-1">
+                    <span
+                      class="text-sm font-semibold text-gray-600 uppercase tracking-wider"
+                      >2027</span
+                    >
+                    <h4 class="text-xl font-semibold text-white mt-1 mb-2">
+                      Vernissage
+                    </h4>
+                    <p class="text-gray-300">
+                      Ouverture officielle de l'exposition au public
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contacts équipe -->
+        <div class="section-transition mb-12">
+          <button
+            class="collapsible-btn w-full glass-dark p-6 shadow-xl hover:border-yellow-500 transition-all flex items-center justify-between group border-l-4 border-gray-600"
+          >
+            <h3 class="text-2xl font-light text-white">Équipe & Contacts</h3>
+            <svg
+              class="w-6 h-6 transform transition-transform group-hover:rotate-180 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              ></path>
+            </svg>
+          </button>
+          <div class="collapsible-content glass-dark shadow-xl">
+            <div class="p-6 grid md:grid-cols-2 gap-6">
+              <!-- Contact 1 -->
+              <div class="border-2 border-yellow-500 bg-zinc-900/50 p-6">
+                <h4 class="text-lg font-semibold text-yellow-500 mb-2">
+                  Direction artistique
+                </h4>
+                <p class="text-white mb-1">Marie Ridoux</p>
+                <p class="text-sm text-gray-300">
+                  direction@devalidiste-expo.org (mail non opérationnel pour
+                  l'instant)
+                </p>
+                <p class="text-sm text-gray-300">+33 (0)1 XX XX XX XX</p>
+              </div>
+
+              <!-- Contact 2 -->
+              <div class="border-2 border-gray-600 bg-zinc-900/50 p-6">
+                <h4 class="text-lg font-semibold text-gray-300 mb-2">
+                  Coordination
+                </h4>
+                <p class="text-white mb-1">Prénom Nom</p>
+                <p class="text-sm text-gray-300">
+                  coordination@devalidiste-expo.org
+                </p>
+                <p class="text-sm text-gray-300">+33 (0)1 XX XX XX XX</p>
+              </div>
+
+              <!-- Contact 3 -->
+              <div class="border-2 border-gray-600 bg-zinc-900/50 p-6">
+                <h4 class="text-lg font-semibold text-gray-300 mb-2">
+                  Partenariats
+                </h4>
+                <p class="text-white mb-1">Prénom Nom</p>
+                <p class="text-sm text-gray-300">
+                  partenariats@devalidiste-expo.org
+                </p>
+                <p class="text-sm text-gray-300">+33 (0)1 XX XX XX XX</p>
+              </div>
+
+              <!-- Contact 4 -->
+              <div class="border-2 border-gray-600 bg-zinc-900/50 p-6">
+                <h4 class="text-lg font-semibold text-gray-300 mb-2">
+                  Communication
+                </h4>
+                <p class="text-white mb-1">Prénom Nom</p>
+                <p class="text-sm text-gray-300">presse@devalidiste-expo.org</p>
+                <p class="text-sm text-gray-300">+33 (0)1 XX XX XX XX</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ressources -->
+        <div class="section-transition">
+          <button
+            class="collapsible-btn w-full glass-dark p-6 shadow-xl hover:border-yellow-500 transition-all flex items-center justify-between group border-l-4 border-gray-600"
+          >
+            <h3 class="text-2xl font-light text-white">
+              Ressources & Documentation
+            </h3>
+            <svg
+              class="w-6 h-6 transform transition-transform group-hover:rotate-180"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              ></path>
+            </svg>
+          </button>
+          <div class="collapsible-content glass-dark shadow-xl rounded-b-xl">
+            <div class="p-6 space-y-4">
+              <a
+                href="#"
+                class="block p-4 border border-teal-400/30 bg-white/5 hover:bg-teal-500/20 transition-colors group rounded-lg"
+              >
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h4
+                      class="font-semibold text-teal-300 group-hover:text-teal-200"
+                    >
+                      Dossier de présentation
+                    </h4>
+                    <p class="text-sm text-gray-300">
+                      Vue d'ensemble du projet et de ses enjeux
+                    </p>
+                  </div>
+                  <span
+                    class="text-sm text-gray-400 bg-teal-500/20 px-3 py-1 rounded"
+                    >PDF</span
+                  >
+                </div>
+              </a>
+
+              <a
+                href="#"
+                class="block p-4 border border-purple-400/30 bg-white/5 hover:bg-purple-500/20 transition-colors group rounded-lg"
+              >
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h4
+                      class="font-semibold text-purple-300 group-hover:text-purple-200"
+                    >
+                      Charte d'accessibilité
+                    </h4>
+                    <p class="text-sm text-gray-300">
+                      Nos engagements pour une exposition inclusive
+                    </p>
+                  </div>
+                  <span
+                    class="text-sm text-gray-400 bg-purple-500/20 px-3 py-1 rounded"
+                    >PDF</span
+                  >
+                </div>
+              </a>
+
+              <a
+                href="#"
+                class="block p-4 border border-pink-400/30 bg-white/5 hover:bg-pink-500/20 transition-colors group rounded-lg"
+              >
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h4
+                      class="font-semibold text-pink-300 group-hover:text-pink-200"
+                    >
+                      Bibliographie anti-validiste
+                    </h4>
+                    <p class="text-sm text-gray-300">
+                      Sélection de textes théoriques et artistiques
+                    </p>
+                  </div>
+                  <span
+                    class="text-sm text-gray-400 bg-pink-500/20 px-3 py-1 rounded"
+                    >PDF</span
+                  >
+                </div>
+              </a>
+
+              <a
+                href="#"
+                class="block p-4 border border-yellow-400/30 bg-white/5 hover:bg-yellow-500/20 transition-colors group rounded-lg"
+              >
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h4
+                      class="font-semibold text-yellow-300 group-hover:text-yellow-200"
+                    >
+                      Kit média
+                    </h4>
+                    <p class="text-sm text-gray-300">
+                      Logos, visuels et communiqués de presse
+                    </p>
+                  </div>
+                  <span
+                    class="text-sm text-gray-400 bg-yellow-500/20 px-3 py-1 rounded"
+                    >ZIP</span
+                  >
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      class="bg-zinc-950 text-white py-16 px-6 border-t border-yellow-500/30"
+    >
+      <div class="container mx-auto max-w-6xl">
+        <div class="grid md:grid-cols-3 gap-12 mb-12">
+          <!-- Info -->
+          <div>
+            <h3 class="text-2xl font-light mb-4 text-yellow-500">
+              Déconstruction Dévalidiste
+            </h3>
+            <p class="text-gray-300 leading-relaxed">
+              Une exposition qui interroge, déconstruit et célèbre.
+            </p>
+          </div>
+
+          <!-- Liens -->
+          <div>
+            <h4
+              class="text-lg font-semibold mb-4 uppercase tracking-wider text-white"
+            >
+              Plan du site
+            </h4>
+            <ul class="space-y-2 text-gray-300">
+              <li>
+                <a
+                  href="#accueil"
+                  class="hover:text-yellow-500 transition-colors"
+                  >Accueil</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#projet"
+                  class="hover:text-yellow-500 transition-colors"
+                  >Le projet</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#rejoindre"
+                  class="hover:text-yellow-500 transition-colors"
+                  >Rejoindre</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#partenaires"
+                  class="hover:text-yellow-500 transition-colors"
+                  >Partenaires</a
+                >
+              </li>
+              <li>
+                <a href="#wip" class="hover:text-yellow-500 transition-colors"
+                  >Avancement du projet</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <h4
+              class="text-lg font-semibold mb-4 uppercase tracking-wider text-white"
+            >
+              Contact
+            </h4>
+            <ul class="space-y-2 text-gray-300">
+              <li>contact@devalidiste-expo.org</li>
+              <li>+33 (0)1 XX XX XX XX</li>
+              <li class="pt-4">
+                <div class="flex gap-4">
+                  <a
+                    href="#"
+                    class="hover:text-yellow-500 transition-colors text-lg font-semibold"
+                    aria-label="Facebook"
+                    >FB</a
+                  >
+                  <a
+                    href="#"
+                    class="hover:text-yellow-500 transition-colors text-lg font-semibold"
+                    aria-label="Instagram"
+                    >IG</a
+                  >
+                  <a
+                    href="#"
+                    class="hover:text-yellow-500 transition-colors text-lg font-semibold"
+                    aria-label="Twitter"
+                    >TW</a
+                  >
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-yellow-500/30 pt-8 text-center text-gray-400 text-sm"
+        >
+          <p>&copy; 2025 Déconstruction Dévalidiste. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript pour interactions -->
+    <script>
+      // ===========================
+      // Navigation Mobile Toggle
+      // ===========================
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Fermer le menu mobile lors du clic sur un lien
+      const mobileLinks = mobileMenu.querySelectorAll("a");
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+        });
+      });
+
+      // ===========================
+      // Navigation Active State
+      // ===========================
+      const sections = document.querySelectorAll("section[id]");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      function updateActiveNav() {
+        let current = "";
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (pageYOffset >= sectionTop - 200) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === `#${current}`) {
+            link.classList.add("active");
+          }
+        });
+      }
+
+      window.addEventListener("scroll", updateActiveNav);
+
+      // ===========================
+      // Smooth Scroll
+      // ===========================
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            const offsetTop = target.offsetTop - 80; // Account for fixed nav
+            window.scrollTo({
+              top: offsetTop,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // ===========================
+      // Intersection Observer pour animations
+      // ===========================
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -100px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".section-transition").forEach((el) => {
+        observer.observe(el);
+      });
+
+      // ===========================
+      // Sections Collapsibles
+      // ===========================
+      const collapsibleBtns = document.querySelectorAll(".collapsible-btn");
+
+      collapsibleBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const content = btn.nextElementSibling;
+          const icon = btn.querySelector("svg");
+
+          content.classList.toggle("open");
+          icon.classList.toggle("rotate-180");
+
+          // Fermer les autres sections ouvertes (optionnel)
+          // collapsibleBtns.forEach(otherBtn => {
+          //     if (otherBtn !== btn) {
+          //         const otherContent = otherBtn.nextElementSibling;
+          //         const otherIcon = otherBtn.querySelector('svg');
+          //         otherContent.classList.remove('open');
+          //         otherIcon.classList.remove('rotate-180');
+          //     }
+          // });
+        });
+      });
+
+      // ===========================
+      // Navbar Scroll Effect
+      // ===========================
+      const navbar = document.getElementById("navbar");
+      let lastScroll = 0;
+
+      window.addEventListener("scroll", () => {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 100) {
+          navbar.classList.add("shadow-md");
+        } else {
+          navbar.classList.remove("shadow-md");
+        }
+
+        lastScroll = currentScroll;
+      });
+
+      // ===========================
+      // Formulaire de contact (Validation simple)
+      // ===========================
+      const contactForm = document.querySelector("form");
+
+      if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          // Validation basique
+          const inputs = contactForm.querySelectorAll("input, textarea");
+          let isValid = true;
+
+          inputs.forEach((input) => {
+            if (!input.value.trim()) {
+              isValid = false;
+              input.classList.add("border-red-500");
+            } else {
+              input.classList.remove("border-red-500");
+            }
+          });
+
+          if (isValid) {
+            // Ici, vous pouvez ajouter l'envoi réel du formulaire
+            alert(
+              "Merci pour votre candidature ! Nous reviendrons vers vous prochainement."
+            );
+            contactForm.reset();
+          } else {
+            alert("Veuillez remplir tous les champs obligatoires.");
+          }
+        });
+      }
+
+      // ===========================
+      // Initialisation
+      // ===========================
+      document.addEventListener("DOMContentLoaded", () => {
+        // Déclencher l'animation des sections visibles au chargement
+        const visibleSections = document.querySelectorAll(
+          ".section-transition"
+        );
+        visibleSections.forEach((section) => {
+          const rect = section.getBoundingClientRect();
+          if (rect.top < window.innerHeight) {
+            section.classList.add("visible");
+          }
+        });
+
+        // Mettre à jour la navigation active au chargement
+        updateActiveNav();
+      });
+    </script>
+  </body>
+</html>
